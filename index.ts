@@ -6,7 +6,9 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { z } from 'zod';
-import { zodToJsonSchema } from 'zod-to-json-schema';
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const { zodToJsonSchema } = require('zod-to-json-schema');
 
 import * as router from './operations/router.js';
 import { VERSION } from "./common/version.js";
